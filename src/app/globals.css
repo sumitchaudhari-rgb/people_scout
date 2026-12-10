@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Dark mode follows the operating system setting. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-aurora: aurora 60s linear infinite;
+
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #fffbee;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #526075;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #3b82f6;
+  --primary: #1d6fe0;
+  --primary-foreground: #ffffff;
+  --accent: #e8f0fe;
+  --accent-foreground: #1e40af;
+  --destructive: #c62828;
+  --success: #15803d;
+  --warning: #b45309;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1120;
+    --foreground: #e2e8f0;
+    --card: #111a2e;
+    --card-foreground: #e2e8f0;
+    --muted: #1a2438;
+    --muted-foreground: #9aa8bd;
+    --border: #23304a;
+    --input: #334260;
+    --ring: #60a5fa;
+    --primary: #4f8ff7;
+    --primary-foreground: #06101f;
+    --accent: #172745;
+    --accent-foreground: #bfd6ff;
+    --destructive: #f87171;
+    --success: #4ade80;
+    --warning: #fbbf24;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Markdown report styling */
+.prose-report {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.prose-report h1,
+.prose-report h2,
+.prose-report h3 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.6em 0 0.5em;
+}
+.prose-report h1 {
+  font-size: 1.6rem;
+}
+.prose-report h2 {
+  font-size: 1.3rem;
+}
+.prose-report h3 {
+  font-size: 1.1rem;
+}
+.prose-report > :first-child {
+  margin-top: 0;
+}
+.prose-report p,
+.prose-report ul,
+.prose-report ol,
+.prose-report blockquote,
+.prose-report table {
+  margin: 0.8em 0;
+}
+.prose-report ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-report ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-report li {
+  margin: 0.3em 0;
+}
+.prose-report a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-report a.citation {
+  font-size: 0.75em;
+  vertical-align: super;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0 0.1em;
+}
+.prose-report strong {
+  font-weight: 600;
+}
+.prose-report blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1em;
+  color: var(--muted-foreground);
+}
+.prose-report code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875em;
+  background: var(--muted);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
+.prose-report table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.prose-report th,
+.prose-report td {
+  border: 1px solid var(--border);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
